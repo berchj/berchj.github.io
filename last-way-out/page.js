@@ -11,11 +11,12 @@ if (quieto) { video.removeAttribute('autoplay'); video.pause(); }
 rotulo();
 
 // ---- una partida, en cuatro pantallas
-const tabs = $$('[role=tab]'), fotos = $$('#screen img');
+const tabs = $$('[role=tab]'), fotos = $$('#screen picture');
 function ver(i, foco) {
   tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
   fotos.forEach((f, k) => { f.classList.toggle('on', k === i); f.setAttribute('aria-hidden', k !== i); });
   $('#screen').setAttribute('aria-labelledby', 't' + i);
+  $('.cap').textContent = $('small', tabs[i]).textContent;
   if (foco) tabs[i].focus();
 }
 tabs.forEach((t, i) => {
@@ -40,7 +41,21 @@ const TECLAS = [
   ['Weight', 'More kilos, more loot. Over 8 kg you can’t leave through the sewer.', 9, 22],
 ];
 const hud = $('#hud'), lista = $('#keys');
-const marcar = i => $$('[data-k]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === i));
+let tecla = 0;
+function marcar(i) {
+  tecla = (i + TECLAS.length) % TECLAS.length;
+  $$('[data-k]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === tecla));
+  acercar();
+}
+function acercar() {                            // en el teléfono la captura es más ancha que la pantalla: se corre hasta el botón elegido
+  const v = hud.parentElement, [, , x, y] = TECLAS[tecla], w = v.clientWidth, h = v.clientHeight, z = 1.25, H = h * z, W = H * 20 / 9;
+  if (!matchMedia('(max-width:620px)').matches) { hud.style.transform = ''; return; }
+  const corre = (t, total, ve) => Math.min(0, Math.max(ve - total, ve / 2 - total * t / 100));
+  hud.style.transformOrigin = '0 0';
+  hud.style.transform = `translate(${corre(x, W, w)}px,${corre(y, H, h)}px) scale(${z})`;
+}
+addEventListener('resize', acercar);
+$$('.walk>button').forEach((b, i) => b.onclick = () => marcar(tecla + (i ? 1 : -1)));
 TECLAS.forEach(([n, que, x, y], i) => {
   hud.insertAdjacentHTML('beforeend', `<button class="spot" data-k="${i}" aria-label="${n}" style="left:${x}%;top:${y}%">${i + 1}</button>`);
   lista.insertAdjacentHTML('beforeend', `<li><button data-k="${i}"><i>${i + 1}</i><span class="t">${n}</span><span>${que}</span></button></li>`);

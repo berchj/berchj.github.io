@@ -56,7 +56,7 @@ h2{font-size:clamp(34px,4.8vw,54px);max-width:17em}
 .sub{color:var(--dim);max-width:39em;margin:14px 0 34px;font-size:19px}
 .phone{background:#050407;border:2px solid #57424e;border-radius:26px;padding:10px;position:relative}
 .phone .scr{position:relative;aspect-ratio:20/9;border-radius:17px;overflow:hidden;background:#000}
-.phone .scr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone .scr>img,.run .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* run */
 .run{display:grid;grid-template-columns:minmax(260px,4fr) 8fr;gap:36px;align-items:center}
 .run [role=tablist]{display:grid;gap:6px}
@@ -65,7 +65,7 @@ h2{font-size:clamp(34px,4.8vw,54px);max-width:17em}
 .run [role=tab] .t{display:block;font-size:25px;color:var(--bone)}
 .run [role=tab] small{display:none;font-size:17px;line-height:1.55;margin-top:6px}
 .run [aria-selected=true]{border-color:var(--sun);background:var(--panel)}.run [aria-selected=true] .t{color:var(--sun2)}.run [aria-selected=true] small{display:block}
-.run .scr>img{opacity:0;transition:opacity .25s}.run .scr>img.on{opacity:1}
+.run picture{opacity:0;transition:opacity .25s}.run picture.on{opacity:1}
 /* noise */
 .lab{background:var(--panel);border:1px solid var(--line);display:grid;grid-template-columns:8fr 4fr}
 .lab .map{position:relative;min-height:460px;background:#2b2a30;touch-action:manipulation}
@@ -74,7 +74,7 @@ h2{font-size:clamp(34px,4.8vw,54px);max-width:17em}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .acts button{display:flex;align-items:center;gap:10px;min-height:52px;text-align:left;font-size:16px;line-height:1.2;background:var(--panel2);border:1px solid var(--line);padding:6px 10px}
 .acts button:hover{border-color:var(--dim)}.acts button[aria-pressed=true]{border-color:var(--sun);background:#4a2420}
-.acts img{width:32px;height:32px;flex:none}
+.acts .can{grid-column:1/-1}.sm{display:none}.acts img{width:32px;height:32px;flex:none}
 .out{margin-top:auto;min-height:150px}.out b{font:54px/1 Title,Impact,sans-serif;font-weight:400;color:var(--sun2);display:block}
 .out p{color:var(--dim);font-size:16px;line-height:1.5;margin-top:8px}
 /* controls */
@@ -85,6 +85,7 @@ h2{font-size:clamp(34px,4.8vw,54px);max-width:17em}
 .keys button{width:100%;height:100%;text-align:left;background:none;border:1px solid transparent;padding:12px 14px;display:grid;grid-template-columns:30px 1fr;gap:0 10px;align-content:start;color:var(--dim);font-size:16px;line-height:1.45}
 .keys .t{font-size:20px;color:var(--bone)}.keys i{font:20px/1.1 Title,Impact,sans-serif;color:var(--sun2)}.keys span:last-child{grid-column:2}
 .keys button:hover,.keys button[aria-pressed=true]{background:var(--panel);border-color:var(--line)}
+#hud,#hud img{position:absolute;inset:0;width:100%;height:100%}.walk>button,.cap{display:none}
 /* exits */
 .exits{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--panel)}
 .exits article{padding:28px 26px 30px}.exits article+article{border-left:1px solid var(--line)}
@@ -120,11 +121,42 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 0 44px;col
 .dock{display:none}
 @media(min-width:941px){.hero .lead{max-width:24em}.hero video{left:26%;width:74%;object-position:50% 30%}.hero::after{background:linear-gradient(0deg,var(--ink),#100c1400 38%),linear-gradient(90deg,var(--ink) 26%,#100c14b8 44%,#100c1400 66%)}}
 @media(max-width:940px){.bar nav,.qr{display:none}.run,.world,.world+.world,.lab{grid-template-columns:1fr}.run .phone{order:-1}.lab .side{border-left:0;border-top:1px solid var(--line)}.lab .map{min-height:380px}.out{min-height:128px}.world+.world>img{order:-1}.keys{grid-template-columns:1fr 1fr}.exits{grid-template-columns:1fr}.exits article+article{border-left:0;border-top:1px solid var(--line)}.exits p{min-height:0}}
-@media(max-width:620px){body{font-size:17px;padding-bottom:76px}.wrap{padding:0 18px}section{padding-top:80px}.hero{min-height:82vh}.hero .wrap{padding-bottom:30px}.bar .btn{display:none}.sub{margin-bottom:26px}
-.phone{padding:6px;border-radius:18px}.phone .scr{border-radius:13px}.run .scr{aspect-ratio:16/9}
-.spot{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:14px}.keys{display:block;margin-top:14px;min-height:112px}.keys li:not(:has([aria-pressed=true])){display:none}.keys button{font-size:17px}.hero::after{background:linear-gradient(0deg,var(--ink) 12%,#100c14e6 52%,#100c142e 82%)}
-.todo>li{grid-template-columns:44px 1fr;padding:18px}.todo .btn{grid-column:1/-1;margin-top:10px}.join{padding:60px 0 64px}.why{grid-template-columns:1fr;gap:16px}
-.dock{display:block;position:fixed;inset:auto 0 0;z-index:30;background:var(--ink);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom))}.dock .btn{width:100%}.dock.off{display:none}body:has(.dock.off){padding-bottom:0}}
+@media(max-width:620px){
+body{font-size:17px;padding-bottom:73px}.wrap{padding:0 18px}html{scroll-padding-top:56px}
+section{padding-top:64px}h2{font-size:33px}.sub{font-size:17px;margin:10px 0 20px}
+.bar .wrap{height:56px}.bar .btn{display:none}
+/* portada: el video entero arriba y el texto abajo */
+.hero{display:block;min-height:0}.hero video{position:static;display:block;height:auto;aspect-ratio:4/3;object-position:46% 50%}
+.hero::after{inset:0 0 auto;height:calc(75vw + 1px);background:linear-gradient(0deg,var(--ink),#100c1400 34%)}
+.hero .wrap{display:block;padding:0 18px;margin-top:-26px}h1{font-size:clamp(50px,15.5vw,68px)}.hero .lead{font-size:18px;margin:8px 0 18px}
+.hero .row{display:grid;gap:10px}.facts{margin-top:14px;font-size:15px}.vid{right:10px;top:10px;font-size:13px;padding:6px 11px}
+/* una partida: cuatro botones, la captura y el texto juntos */
+.run{display:block}.run [role=tablist]{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.run [role=tab]{border:1px solid var(--line);padding:12px 10px;min-height:48px;text-align:center}.run [role=tab] .t{font-size:18px}.run [aria-selected=true]{background:#4a2420;border-color:var(--sun)}
+.run [role=tab] small,.run [aria-selected=true] small{display:none}
+.phone{padding:0;border-radius:0;border-width:1px;border-color:var(--line)}.phone .scr{border-radius:0}.run .scr{aspect-ratio:4/3}
+.cap{display:block;color:var(--dim);margin-top:12px;min-height:5em}
+/* ruido: mapa, resultado y acciones entran en una sola pantalla */
+.lab{margin:0 -18px;border-inline:0}.lab .map{min-height:0;height:270px}.lab .side{padding:14px 18px 18px;gap:14px;border-top:1px solid var(--line)}
+.out{order:-1;margin:0;min-height:104px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.out b{font-size:50px;min-width:1.1em}.out p{margin:0;font-size:15px;line-height:1.4}
+.acts{grid-template-columns:repeat(3,1fr)}.acts button{flex-direction:column;justify-content:center;gap:4px;min-height:74px;padding:8px 4px;text-align:center;font-size:14px}.acts .can{flex-direction:row;min-height:52px;gap:10px}.lg{display:none}.sm{display:inline}
+/* controles: la pantalla se acerca a cada botón */
+#controls .phone{margin:0 -18px;border-inline:0}#controls .scr{aspect-ratio:16/10}
+#hud{inset:0 auto 0 0;width:auto;height:100%;aspect-ratio:20/9;transition:transform .35s}
+.spot{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:13px;border-width:1px;opacity:.55}.spot[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--red)}
+.walk{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;margin-top:12px;align-items:stretch}.walk>button{display:block;background:var(--panel2);border:1px solid var(--line);font:30px/1 Title,sans-serif;padding:0}
+.keys{display:block;margin:0;height:100%}.keysbox{min-height:128px}.keys li{height:100%}.keys li:not(:has([aria-pressed=true])){display:none}.keys button{padding:12px;font-size:16px}
+/* salidas */
+.exits article{padding:20px 18px;display:grid;grid-template-columns:48px 1fr;gap:4px 14px;align-items:center}.exits .px{width:48px;height:48px}.exits h3{margin:0;font-size:26px}.exits p,.exits dl{grid-column:1/-1}.exits dl{margin-top:12px;gap:8px}
+.exits dl div:not(:first-child){display:grid;grid-template-columns:78px 1fr}
+/* ciudad y refugio */
+.world,.world+.world{display:flex;flex-direction:column;align-items:stretch;gap:20px}.world+.world{margin-top:56px}.world>div{display:contents}.world h2{order:-2}.world picture{order:-1}.world ul{margin:0}
+/* sumarse */
+.join{margin-top:68px;padding:52px 0 56px}.state{padding:14px 16px;font-size:16px;margin-bottom:18px}
+.todo>li{grid-template-columns:44px 1fr;padding:16px;gap:4px 14px;align-items:start}.todo h3{font-size:22px;align-self:center;padding-top:9px}.todo>li>div{display:contents}.todo p{grid-column:1/-1;margin-top:6px;font-size:16px}.todo .btn{grid-column:1/-1;margin-top:10px}
+.why{grid-template-columns:1fr;gap:14px;margin-top:32px}summary{font-size:20px;padding:16px 40px 16px 0}summary::after{top:10px}footer{margin-top:64px}
+.dock{display:block;position:fixed;inset:auto 0 0;z-index:30;background:var(--ink);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom))}.dock .btn{width:100%}.dock.off{display:none}}
+@media(max-height:480px) and (min-width:621px){.hero{min-height:calc(100vh - 64px)}.hero .wrap{padding:60px 24px 22px}h1{font-size:54px}section{padding-top:64px}.lab{grid-template-columns:1fr 1fr}.run{grid-template-columns:1fr 1.6fr}.run .phone{order:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -159,11 +191,12 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 0 44px;col
 <button role="tab" id="t3" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="t">Get out</span><small>Reach an exit and hold on until you leave. Back at the shelter, you spend what you saved.</small></button>
 </div>
 <div class="phone" role="tabpanel" id="screen" aria-labelledby="t0"><div class="scr">
-<img class="on" src="pack.webp" width="1600" height="720" alt="Shelter screen with a bat, a pistol and a backpack at 2.2 of 10 kilos">
-<img src="search.webp" width="1600" height="720" loading="lazy" alt="Backpack next to a shelf with batteries inside">
-<img src="fight.webp" width="1280" height="720" loading="lazy" alt="A survivor fights a group of zombies in front of a market">
-<img src="helicopter.webp" width="1280" height="720" loading="lazy" alt="A helicopter waits over the landing mark, surrounded by zombies">
+<picture class="on"><source media="(max-width:620px)" srcset="pack-m.webp" width="900" height="675"><img src="pack.webp" width="1600" height="720" alt="Shelter screen with a bat, a pistol and a backpack at 2.2 of 10 kilos"></picture>
+<picture><source media="(max-width:620px)" srcset="search-m.webp" width="900" height="675"><img src="search.webp" width="1600" height="720" loading="lazy" alt="Backpack next to a shelf with batteries inside"></picture>
+<picture><source media="(max-width:620px)" srcset="fight-m.webp" width="900" height="675"><img src="fight.webp" width="1280" height="720" loading="lazy" alt="A survivor fights a group of zombies in front of a market"></picture>
+<picture><source media="(max-width:620px)" srcset="helicopter-m.webp" width="900" height="675"><img src="helicopter.webp" width="1280" height="720" loading="lazy" alt="A helicopter waits over the landing mark, surrounded by zombies"></picture>
 </div></div>
+<p class="cap" aria-hidden="true"></p>
 </div>
 </div></section>
 
@@ -177,10 +210,10 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 0 44px;col
 <button data-a="crouch"><img class="px" src="icons/crouch.png" alt="">Sneak</button>
 <button data-a="walk"><img class="px" src="icons/stand.png" alt="">Walk</button>
 <button data-a="run"><img class="px" src="icons/run.png" alt="">Run</button>
-<button data-a="glass"><img class="px" src="icons/glass.png" alt="">Break a window</button>
-<button data-a="pistol"><img class="px" src="icons/pistol.png" alt="">Fire a pistol</button>
-<button data-a="shotgun"><img class="px" src="icons/shotgun.png" alt="">Fire a shotgun</button>
-<button data-a="can" style="grid-column:1/-1"><img class="px" src="icons/throw.png" alt="">Throw a bottle to distract them</button>
+<button data-a="glass"><img class="px" src="icons/glass.png" alt=""><span class="lg">Break a window</span><span class="sm">Window</span></button>
+<button data-a="pistol"><img class="px" src="icons/pistol.png" alt=""><span class="lg">Fire a pistol</span><span class="sm">Pistol</span></button>
+<button data-a="shotgun"><img class="px" src="icons/shotgun.png" alt=""><span class="lg">Fire a shotgun</span><span class="sm">Shotgun</span></button>
+<button data-a="can" class="can"><img class="px" src="icons/throw.png" alt=""><span class="lg">Throw a bottle to distract them</span><span class="sm">Throw a bottle</span></button>
 </div>
 <div class="out" aria-live="polite"><b>120</b><p>zombies in this neighborhood, and none of them know you are here. Pick an action.</p></div>
 </div>
@@ -189,9 +222,9 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 0 44px;col
 
 <section id="controls"><div class="wrap">
 <h2>Two thumbs, nine things to know</h2>
-<p class="sub">This is the real screen. Tap a number to see what it does.</p>
-<div class="phone"><div class="scr" id="hud"><img src="play.webp" width="1600" height="720" loading="lazy" alt="Game screen: a survivor on an avenue in front of a market, with the buttons around the edges"></div></div>
-<ul class="keys" id="keys"></ul>
+<p class="sub">This is the real screen. Pick a number to see what it does.</p>
+<div class="phone"><div class="scr"><div id="hud"><img src="play.webp" width="1600" height="720" loading="lazy" alt="Game screen: a survivor on an avenue in front of a market, with the buttons around the edges"></div></div></div>
+<div class="walk"><button type="button" aria-label="Previous control">‹</button><div class="keysbox"><ul class="keys" id="keys"></ul></div><button type="button" aria-label="Next control">›</button></div>
 </div></section>
 
 <section id="exits"><div class="wrap">
@@ -205,7 +238,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 0 44px;col
 </div></section>
 
 <section><div class="wrap">
-<div class="world"><img src="supply-drop.webp" width="1280" height="720" loading="lazy" alt="A military crate falls between houses while zombies come closer">
+<div class="world"><picture><source media="(max-width:620px)" srcset="supply-drop-m.webp" width="900" height="675"><img src="supply-drop.webp" width="1280" height="720" loading="lazy" alt="A military crate falls between houses while zombies come closer"></picture>
 <div><h2>The city changes every time</h2><ul>
 <li><b>Dense fog</b>They can’t see far. Neither can you.</li>
 <li><b>The horde</b>More of them, and more loot left behind.</li>
@@ -215,7 +248,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 0 44px;col
 <li><b>Improvements stay</b>The radio, the bench, the garden and the infirmary survive you.</li>
 <li><b>Survivors don’t</b>If one dies, another takes their place, and the name goes to the memorial.</li>
 <li><b>Friends can come along</b>Create a room, share the code and go out together, up to four.</li></ul></div>
-<img src="shelter.webp" width="1600" height="720" loading="lazy" alt="Shelter screen with the four improvements: radio, repair bench, garden and infirmary"></div>
+<picture><source media="(max-width:620px)" srcset="shelter-m.webp" width="900" height="675"><img src="shelter.webp" width="1600" height="720" loading="lazy" alt="Shelter screen with the four improvements: radio, repair bench, garden and infirmary"></picture></div>
 </div></section>
 
 <section class="join" id="join" data-beta="review"><div class="wrap">
@@ -243,6 +276,6 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 0 44px;col
 </main>
 <footer><div class="wrap">Last Way Out: Zombie Escape, by South Lantern Games. <a href="https://srv2310976.hstgr.cloud/privacy">Privacy policy</a>. Visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>: no cookies, nothing personal.</div></footer>
 <div class="dock"><a class="btn" href="#join">Join the beta</a></div>
-<script src="page.js" defer></script>
+<script src="page.js?2" defer></script>
 </body>
 </html>
