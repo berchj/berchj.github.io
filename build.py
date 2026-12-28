@@ -621,6 +621,7 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(moved_page(t))
     urls = [SITE + '/'] + [f'{SITE}/{name}/' for name in pages]
+    urls.append(f'{SITE}/last-way-out/')      # the game's page: written by hand, not generated here
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     # Search engines and AI assistants are all welcome: being quoted by them is the point.
     bots = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'DuckAssistBot', 'CCBot']
