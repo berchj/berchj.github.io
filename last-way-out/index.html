@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Last Way Out: Zombie Escape. Android beta, testers wanted</title>
+<meta name="theme-color" content="#100c14">
 <meta name="description" content="Isometric zombie extraction game for Android. Go in light, loot, and get out before the noise brings everyone. Solo offline or co-op for up to 4. Free, no ads. Join the closed beta.">
 <link rel="canonical" href="https://berchj.github.io/last-way-out/">
 <meta property="og:type" content="website">
@@ -17,76 +18,231 @@
 <script data-goatcounter="https://berchj.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
 <style>
 @font-face{font-family:Title;src:url(title.ttf) format("truetype");font-display:swap}
-:root{--ink:#100c14;--panel:#1c1420;--line:#3d2a35;--bone:#f0e6d0;--dim:#b5a694;--sun:#f4962e;--red:#a5281f;color-scheme:dark}
+:root{--ink:#100c14;--panel:#1c1420;--panel2:#281b2a;--line:#46303d;--bone:#f0e6d0;--dim:#bfb09d;--sun:#f4962e;--sun2:#fcc458;--red:#a5281f;--green:#8fe08a;color-scheme:dark;
+--cut:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--bone);font:18px/1.6 system-ui,sans-serif}
-h1,h2,h3,.btn{font-family:Title,Impact,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-a{color:var(--sun)}a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:relative;overflow:hidden;border-bottom:2px solid var(--line)}
-header video{display:block;width:100%;height:min(78vh,620px);object-fit:cover}
-header::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink) 4%,rgba(16,12,20,.72) 40%,rgba(16,12,20,.12) 75%)}
-.hero{position:absolute;inset:auto 0 28px;z-index:1}
-h1{font-size:clamp(46px,9vw,92px)}
-.hero p{font-size:clamp(18px,2.4vw,23px);max-width:34em;margin:10px 0 20px}
-.btn{display:inline-block;background:var(--red);color:var(--bone);text-decoration:none;font-size:23px;padding:15px 26px;border:2px solid var(--ink);box-shadow:0 0 0 2px var(--red);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-.btn:hover{background:#c1332a}
-.facts{color:var(--dim);font-size:16px;margin:14px 0 0}
-section{padding:60px 0 0}h2{font-size:clamp(30px,5vw,44px);margin-bottom:18px}
-.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:n}
-.steps li{counter-increment:n;background:var(--panel);border:1px solid var(--line);padding:20px 20px 20px 74px;position:relative}
-.steps li::before{content:counter(n);position:absolute;left:24px;top:14px;font:38px/1.2 Title,Impact,sans-serif;color:var(--sun)}
-.steps h3{font-size:23px;margin-bottom:6px}.steps p{margin:0}
-.note{color:var(--dim);max-width:46em}
-.play{display:grid;gap:34px}
-.play article{display:grid;gap:12px 28px;align-items:center}
-.play img{width:100%;height:auto;display:block;border:1px solid var(--line)}
-.play h3{font-size:28px;margin-bottom:8px}.play p{margin:0;color:var(--dim)}
-@media(min-width:800px){.play article{grid-template-columns:3fr 2fr}.play article:nth-child(even) img{order:2}.play article:nth-child(even){grid-template-columns:2fr 3fr}}
-dt{font:22px/1.2 Title,Impact,sans-serif;margin-top:20px}dd{margin:4px 0 0;color:var(--dim);max-width:46em}
-footer{margin-top:70px;border-top:2px solid var(--line);padding:24px 0 40px;color:var(--dim);font-size:15px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--ink);color:var(--bone);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.t{font-family:Title,Impact,sans-serif;line-height:1.08;margin:0;text-wrap:balance;font-weight:400}
+p{margin:0}img{display:block;max-width:100%;height:auto}.px{image-rendering:pixelated}
+a{color:var(--sun)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun2);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--ink);padding:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:var(--red);color:#fff6e4;text-decoration:none;font:22px/1.1 Title,Impact,sans-serif;padding:12px 26px;border:0;clip-path:var(--cut);transition:background .15s}
+.btn:hover{background:#c4342a}.btn:active{background:#8a1f18}
+.btn.alt{background:var(--panel2)}.btn.alt:hover{background:#3b283c}
+.btn[aria-disabled=true]{background:#2a212c;color:#a3958a;cursor:not-allowed}
+/* bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.bar .brand{display:flex;align-items:center;gap:12px;color:var(--bone);text-decoration:none;font:22px/1 Title,Impact,sans-serif;margin-right:auto;white-space:nowrap}
+.bar nav{display:flex;gap:24px}.bar nav a{color:var(--dim);text-decoration:none;font-size:16px;padding:10px 0}.bar nav a:hover{color:var(--bone)}
+.bar .btn{min-height:44px;font-size:18px;padding:8px 18px}
+/* hero */
+.hero{position:relative;overflow:hidden;display:grid;align-items:end;min-height:min(86vh,720px)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink),#100c14e6 36%,#100c142e 74%)}
+.hero .wrap{position:relative;z-index:1;width:100%;display:flex;align-items:end;justify-content:space-between;gap:40px;padding-top:180px;padding-bottom:44px}
+h1{font-size:clamp(52px,8.4vw,104px);letter-spacing:-.01em}
+.hero .lead{font-size:clamp(19px,2.1vw,23px);line-height:1.5;max-width:31em;margin:12px 0 24px}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.facts{color:var(--dim);font-size:16px;margin-top:20px}
+.qr{flex:none;width:176px;text-align:center;font-size:15px;line-height:1.35;color:var(--dim)}.qr img{width:176px;margin-bottom:10px}
+.vid{position:absolute;z-index:2;right:16px;top:16px;background:#100c14cc;border:1px solid var(--line);font-size:14px;padding:8px 14px;min-height:40px}
+/* sections */
+section{padding:104px 0 0}
+h2{font-size:clamp(34px,4.8vw,54px);max-width:17em}
+.sub{color:var(--dim);max-width:39em;margin:14px 0 34px;font-size:19px}
+.phone{background:#050407;border:2px solid #57424e;border-radius:26px;padding:10px;position:relative}
+.phone .scr{position:relative;aspect-ratio:20/9;border-radius:17px;overflow:hidden;background:#000}
+.phone .scr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* run */
+.run{display:grid;grid-template-columns:minmax(260px,4fr) 8fr;gap:36px;align-items:center}
+.run [role=tablist]{display:grid;gap:6px}
+.run [role=tab]{display:block;width:100%;text-align:left;background:none;border:0;border-left:4px solid var(--line);padding:14px 18px;color:var(--dim)}
+.run [role=tab]:hover{background:var(--panel)}
+.run [role=tab] .t{display:block;font-size:25px;color:var(--bone)}
+.run [role=tab] small{display:none;font-size:17px;line-height:1.55;margin-top:6px}
+.run [aria-selected=true]{border-color:var(--sun);background:var(--panel)}.run [aria-selected=true] .t{color:var(--sun2)}.run [aria-selected=true] small{display:block}
+.run .scr>img{opacity:0;transition:opacity .25s}.run .scr>img.on{opacity:1}
+/* noise */
+.lab{background:var(--panel);border:1px solid var(--line);display:grid;grid-template-columns:8fr 4fr}
+.lab .map{position:relative;min-height:460px;background:#2b2a30;touch-action:manipulation}
+.lab canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.lab .side{padding:24px;display:flex;flex-direction:column;gap:18px;border-left:1px solid var(--line)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts button{display:flex;align-items:center;gap:10px;min-height:52px;text-align:left;font-size:16px;line-height:1.2;background:var(--panel2);border:1px solid var(--line);padding:6px 10px}
+.acts button:hover{border-color:var(--dim)}.acts button[aria-pressed=true]{border-color:var(--sun);background:#4a2420}
+.acts img{width:32px;height:32px;flex:none}
+.out{margin-top:auto;min-height:150px}.out b{font:54px/1 Title,Impact,sans-serif;font-weight:400;color:var(--sun2);display:block}
+.out p{color:var(--dim);font-size:16px;line-height:1.5;margin-top:8px}
+/* controls */
+.spot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--ink);background:var(--sun2);color:var(--ink);font:18px/1 Title,Impact,sans-serif;padding:0;display:grid;place-items:center}
+.spot::after{content:"";position:absolute;inset:-8px}
+.spot[aria-pressed=true]{background:#fff;box-shadow:0 0 0 5px var(--red)}
+.keys{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keys button{width:100%;height:100%;text-align:left;background:none;border:1px solid transparent;padding:12px 14px;display:grid;grid-template-columns:30px 1fr;gap:0 10px;align-content:start;color:var(--dim);font-size:16px;line-height:1.45}
+.keys .t{font-size:20px;color:var(--bone)}.keys i{font:20px/1.1 Title,Impact,sans-serif;color:var(--sun2)}.keys span:last-child{grid-column:2}
+.keys button:hover,.keys button[aria-pressed=true]{background:var(--panel);border-color:var(--line)}
+/* exits */
+.exits{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--panel)}
+.exits article{padding:28px 26px 30px}.exits article+article{border-left:1px solid var(--line)}
+.exits h3{font-size:30px;margin:14px 0 8px}.exits .px{width:64px;height:64px}
+.exits p{color:var(--dim);min-height:4.8em}
+.exits dl{margin:20px 0 0;display:grid;gap:12px;font-size:16px}.exits dt{color:var(--dim)}.exits dd{margin:0;color:var(--bone)}
+.meter{height:10px;background:#0b080e;margin-top:6px}.meter i{display:block;height:100%;background:var(--sun)}
+/* world */
+.world{display:grid;grid-template-columns:7fr 5fr;gap:44px;align-items:center}
+.world img{width:100%;border:1px solid var(--line)}
+.world ul{list-style:none;margin:22px 0 0;padding:0}.world li{padding:12px 0;border-top:1px solid var(--line);color:var(--dim);font-size:17px;line-height:1.5}.world li b{font:20px/1.3 Title,Impact,sans-serif;font-weight:400;color:var(--bone);display:block}
+.world+.world{margin-top:72px;grid-template-columns:5fr 7fr}
+/* join */
+.join{margin-top:112px;padding:76px 0 84px;background:var(--panel);border-block:1px solid var(--line)}
+.state{display:flex;gap:14px;align-items:baseline;background:#3a2413;border:1px solid #8a5a24;padding:16px 20px;margin-bottom:26px;max-width:50em}
+.state::before{content:"";flex:none;width:11px;height:11px;background:var(--sun2)}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.todo>li{display:grid;grid-template-columns:52px 1fr auto;gap:6px 18px;align-items:center;background:var(--ink);border:1px solid var(--line);padding:22px 24px}
+.todo h3{font-size:25px}.todo p{color:var(--dim);max-width:36em;margin-top:4px}
+.tick{appearance:none;width:44px;height:44px;margin:0;border:2px solid var(--sun);background:none;cursor:pointer;display:grid;place-items:center;font:25px/1 Title,Impact,sans-serif;color:var(--sun2)}
+.tick::before{content:attr(data-n)}.tick:checked{background:var(--green);border-color:var(--green)}.tick:checked::before{content:"✓";color:var(--ink);font-family:system-ui;font-weight:800}
+.todo li:has(:checked) h3{color:var(--green)}
+.prog{margin:20px 0 0;color:var(--dim)}
+.why{display:grid;grid-template-columns:auto 1fr;gap:6px 30px;align-items:center;margin-top:44px;max-width:52em}
+.days{display:grid;grid-template-columns:repeat(7,17px);gap:5px}.days i{height:17px;background:var(--sun)}
+.why h3{font-size:25px}.why p{color:var(--dim);margin-top:4px}
+/* faq */
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font:23px/1.25 Title,Impact,sans-serif;padding:19px 44px 19px 0;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:8px;top:13px;font:32px/1.1 Title,sans-serif;color:var(--sun)}[open]>summary::after{content:"–"}
+details p{color:var(--dim);max-width:44em;padding:0 0 22px}
+footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--dim);font-size:15px}
+.dock{display:none}
+@media(min-width:941px){.hero .lead{max-width:24em}.hero video{left:26%;width:74%;object-position:50% 30%}.hero::after{background:linear-gradient(0deg,var(--ink),#100c1400 38%),linear-gradient(90deg,var(--ink) 26%,#100c14b8 44%,#100c1400 66%)}}
+@media(max-width:940px){.bar nav,.qr{display:none}.run,.world,.world+.world,.lab{grid-template-columns:1fr}.run .phone{order:-1}.lab .side{border-left:0;border-top:1px solid var(--line)}.lab .map{min-height:380px}.out{min-height:128px}.world+.world>img{order:-1}.keys{grid-template-columns:1fr 1fr}.exits{grid-template-columns:1fr}.exits article+article{border-left:0;border-top:1px solid var(--line)}.exits p{min-height:0}}
+@media(max-width:620px){body{font-size:17px;padding-bottom:76px}.wrap{padding:0 18px}section{padding-top:80px}.hero{min-height:82vh}.hero .wrap{padding-bottom:30px}.bar .btn{display:none}.sub{margin-bottom:26px}
+.phone{padding:6px;border-radius:18px}.phone .scr{border-radius:13px}.run .scr{aspect-ratio:16/9}
+.spot{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:14px}.keys{display:block;margin-top:14px;min-height:112px}.keys li:not(:has([aria-pressed=true])){display:none}.keys button{font-size:17px}.hero::after{background:linear-gradient(0deg,var(--ink) 12%,#100c14e6 52%,#100c142e 82%)}
+.todo>li{grid-template-columns:44px 1fr;padding:18px}.todo .btn{grid-column:1/-1;margin-top:10px}.join{padding:60px 0 64px}.why{grid-template-columns:1fr;gap:16px}
+.dock{display:block;position:fixed;inset:auto 0 0;z-index:30;background:var(--ink);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom))}.dock .btn{width:100%}.dock.off{display:none}body:has(.dock.off){padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-<video autoplay muted loop playsinline poster="poster.jpg" aria-label="Gameplay: a helicopter lifts a survivor on a rope while zombies close in"><source src="rescue.mp4" type="video/mp4"></video>
-<div class="hero"><div class="wrap">
-<h1>Last Way Out</h1>
-<p>Loot a dead city, stay quiet and get out alive. An isometric zombie extraction game for Android, solo or with friends.</p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar"><div class="wrap">
+<a class="brand" href="#top"><img class="px" src="icon.png" width="36" height="36" alt="">Last Way Out</a>
+<nav aria-label="Page"><a href="#run">How it plays</a><a href="#noise">Noise</a><a href="#controls">Controls</a><a href="#exits">Ways out</a><a href="#faq">Questions</a></nav>
 <a class="btn" href="#join">Join the beta</a>
-<p class="facts">Free. No ads. No purchases. Android 7 or newer. Ages 16+.</p>
 </div></div>
-</header>
-<main class="wrap">
-<section id="join">
-<h2>Join in three steps</h2>
-<ol class="steps">
-<li><h3>Join the testers group</h3><p><a href="https://groups.google.com/g/last-way-out-testers" data-goatcounter-click="lwo-group">Open the Google Group</a> and tap “Join group” with the Google account you use on your phone.</p></li>
-<li><h3>Become a tester</h3><p><a href="https://play.google.com/apps/testing/com.southlanterngames.lastwayout" data-goatcounter-click="lwo-optin">Open the test page</a> with that same account and accept the invitation.</p></li>
-<li><h3>Install it and keep it for 14 days</h3><p>Follow the Google Play link on that page. Play when you feel like it, and please don’t uninstall it before the two weeks are up.</p></li>
-</ol>
-<p class="note">Why 14 days? Google asks new developers to have at least 12 people testing for 14 days in a row before a game can be published. Every tester who stays really counts.</p>
-</section>
-<section>
-<h2>What a run is like</h2>
-<div class="play">
-<article><img src="fight.webp" width="1280" height="720" loading="lazy" alt="A survivor fights a group of zombies in front of a market"><div><h3>Every sound counts</h3><p>Zombies see and hear you. Crouch, close doors, or throw a can to pull them away. Some run. Some scream, and a scream brings the rest.</p></div></article>
-<article><img src="night.webp" width="1280" height="720" loading="lazy" alt="A helicopter with its spotlight on a rooftop crowd at night"><div><h3>Pick your way out</h3><p>Call a loud helicopter that lifts one person at a time, pry open a quiet sewer that won’t fit a full backpack, or find the keys to a car.</p></div></article>
-<article><img src="supply-drop.webp" width="1280" height="720" loading="lazy" alt="A military crate falls between houses while zombies come closer"><div><h3>No two runs alike</h3><p>The neighborhood changes every time: day or night, fog, runners, a huge horde, or a supply drop the whole town can hear.</p></div></article>
-<article><img src="helicopter.webp" width="1280" height="720" loading="lazy" alt="A helicopter waits over a landing mark surrounded by zombies"><div><h3>Bring friends</h3><p>Up to four players. Create a room, share the code, help each other up, and hold the line until everyone is on the rope.</p></div></article>
+<header class="hero" id="top">
+<video autoplay muted loop playsinline poster="hero.jpg" aria-label="Gameplay: a helicopter lifts a survivor on a rope while zombies close in"><source src="hero.mp4" type="video/mp4"></video>
+<button class="vid" type="button">Pause video</button>
+<div class="wrap"><div>
+<h1>Last Way Out</h1>
+<p class="lead">Loot a dead city, stay quiet and get out alive. A zombie extraction game for Android, to play alone or with up to three friends.</p>
+<div class="row"><a class="btn" href="#join">Join the beta</a><a class="btn alt" href="#noise">Try the noise map</a></div>
+<p class="facts">Free, with no ads and no purchases. Android 7 or newer. Ages 16+.</p>
 </div>
-</section>
-<section>
-<h2>Questions</h2>
-<dl>
-<dt>Is it finished?</dt><dd>It is playable from start to end, but it is a beta. Expect rough edges, and tell us about them.</dd>
-<dt>Do I need internet?</dt><dd>Only for co-op. Playing alone works offline.</dd>
-<dt>Can other people see my email?</dt><dd>The group’s member list is hidden from other members. We only use the group to let you into the test.</dd>
-<dt>How do I send feedback?</dt><dd>Leave private feedback on the game’s Google Play page, or reply to the Reddit post that brought you here.</dd>
-<dt>Was AI used to make it?</dt><dd>Yes. The code and the art were made with the help of AI tools.</dd>
-</dl>
-</section>
+<div class="qr"><img src="qr.svg" width="176" height="176" alt="QR code that opens this page on your phone">On a computer? Scan to continue on your phone.</div>
+</div>
+</header>
+<main id="main">
+<section id="run"><div class="wrap">
+<h2>One run, from the door to the rope</h2>
+<p class="sub">You leave the shelter, fill your backpack and try to come back. What you carry out is yours. If you die, it stays out there, and so does your survivor.</p>
+<div class="run">
+<div role="tablist" aria-label="Stages of a run" aria-orientation="vertical">
+<button role="tab" id="t0" aria-controls="screen" aria-selected="true"><span class="t">Pack your bag</span><small>Choose a weapon and a few supplies. Pack light: every kilo you take is a kilo of loot you leave behind.</small></button>
+<button role="tab" id="t1" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="t">Search the city</span><small>Open shelves, fridges and wrecked cars. Food keeps your neighbors alive, and scrap becomes gear.</small></button>
+<button role="tab" id="t2" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="t">Survive the noise</span><small>Hit, push, dodge or sneak past. Fights are loud, wounds need care and weapons break.</small></button>
+<button role="tab" id="t3" aria-controls="screen" aria-selected="false" tabindex="-1"><span class="t">Get out</span><small>Reach an exit and hold on until you leave. Back at the shelter, you spend what you saved.</small></button>
+</div>
+<div class="phone" role="tabpanel" id="screen" aria-labelledby="t0"><div class="scr">
+<img class="on" src="pack.webp" width="1600" height="720" alt="Shelter screen with a bat, a pistol and a backpack at 2.2 of 10 kilos">
+<img src="search.webp" width="1600" height="720" loading="lazy" alt="Backpack next to a shelf with batteries inside">
+<img src="fight.webp" width="1280" height="720" loading="lazy" alt="A survivor fights a group of zombies in front of a market">
+<img src="helicopter.webp" width="1280" height="720" loading="lazy" alt="A helicopter waits over the landing mark, surrounded by zombies">
+</div></div>
+</div>
+</div></section>
+
+<section id="noise"><div class="wrap">
+<h2>Try it: who heard that?</h2>
+<p class="sub">Zombies walk toward sound. Pick an action and watch who comes. The distances are the real ones from the game.</p>
+<div class="lab">
+<div class="map"><canvas role="img" aria-label="Map of a neighborhood seen from above, with 120 zombies around you"></canvas></div>
+<div class="side">
+<div class="acts" role="group" aria-label="Actions">
+<button data-a="crouch"><img class="px" src="icons/crouch.png" alt="">Sneak</button>
+<button data-a="walk"><img class="px" src="icons/stand.png" alt="">Walk</button>
+<button data-a="run"><img class="px" src="icons/run.png" alt="">Run</button>
+<button data-a="glass"><img class="px" src="icons/glass.png" alt="">Break a window</button>
+<button data-a="pistol"><img class="px" src="icons/pistol.png" alt="">Fire a pistol</button>
+<button data-a="shotgun"><img class="px" src="icons/shotgun.png" alt="">Fire a shotgun</button>
+<button data-a="can" style="grid-column:1/-1"><img class="px" src="icons/throw.png" alt="">Throw a bottle to distract them</button>
+</div>
+<div class="out" aria-live="polite"><b>120</b><p>zombies in this neighborhood, and none of them know you are here. Pick an action.</p></div>
+</div>
+</div>
+</div></section>
+
+<section id="controls"><div class="wrap">
+<h2>Two thumbs, nine things to know</h2>
+<p class="sub">This is the real screen. Tap a number to see what it does.</p>
+<div class="phone"><div class="scr" id="hud"><img src="play.webp" width="1600" height="720" loading="lazy" alt="Game screen: a survivor on an avenue in front of a market, with the buttons around the edges"></div></div>
+<ul class="keys" id="keys"></ul>
+</div></section>
+
+<section id="exits"><div class="wrap">
+<h2>Three ways out, and a price for each</h2>
+<p class="sub">Not every exit is there on every run. Read the map, count your bullets and decide.</p>
+<div class="exits">
+<article><img class="px" src="icons/radio.png" width="64" height="64" alt=""><h3>Helicopter</h3><p>Call it by radio and hold the landing mark. The rope lifts one person at a time.</p><dl><div><dt>Heard from 30 to 40 m</dt><dd class="meter"><i style="width:100%"></i></dd></div><div><dt>Time</dt><dd>30 seconds until it arrives</dd></div><div><dt>The catch</dt><dd>The horde arrives too</dd></div></dl></article>
+<article><img class="px" src="icons/floor.png" width="64" height="64" alt=""><h3>Sewer</h3><p>Lift the cover and slip away. The best exit when you are hurt and out of bullets.</p><dl><div><dt>Heard from 4 m</dt><dd class="meter"><i style="width:10%"></i></dd></div><div><dt>Time</dt><dd>6 seconds, or 2.5 with a pipe</dd></div><div><dt>The catch</dt><dd>You can’t fit with more than 8 kg</dd></div></dl></article>
+<article><img class="px" src="icons/police_car.png" width="64" height="64" alt=""><h3>Car</h3><p>On some runs a working car waits at the edge of town. Start it and drive away.</p><dl><div><dt>Heard from 22 m</dt><dd class="meter"><i style="width:55%"></i></dd></div><div><dt>Time</dt><dd>As long as it takes to find the keys</dd></div><div><dt>The catch</dt><dd>The keys are hidden far from it</dd></div></dl></article>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="world"><img src="supply-drop.webp" width="1280" height="720" loading="lazy" alt="A military crate falls between houses while zombies come closer">
+<div><h2>The city changes every time</h2><ul>
+<li><b>Dense fog</b>They can’t see far. Neither can you.</li>
+<li><b>The horde</b>More of them, and more loot left behind.</li>
+<li><b>Runners</b>Fewer zombies, but many of them run.</li>
+<li><b>Supply drop</b>A military crate the whole town can hear.</li></ul></div></div>
+<div class="world"><div><h2>Your shelter remembers</h2><ul>
+<li><b>Improvements stay</b>The radio, the bench, the garden and the infirmary survive you.</li>
+<li><b>Survivors don’t</b>If one dies, another takes their place, and the name goes to the memorial.</li>
+<li><b>Friends can come along</b>Create a room, share the code and go out together, up to four.</li></ul></div>
+<img src="shelter.webp" width="1600" height="720" loading="lazy" alt="Shelter screen with the four improvements: radio, repair bench, garden and infirmary"></div>
+</div></section>
+
+<section class="join" id="join" data-beta="review"><div class="wrap">
+<h2>Join the beta</h2>
+<p class="sub">Use the same Google account you have on your phone in every step. Your progress is saved on this device.</p>
+<p class="state" hidden>Google is reviewing the first version. You can join the group today and do the other two steps when the test opens.</p>
+<ol class="todo">
+<li><input class="tick" type="checkbox" data-n="1" aria-label="Done: join the testers group"><div><h3>Join the testers group</h3><p>Open the group and tap “Join group”. It tells Google Play that you are allowed in.</p></div><a class="btn" href="https://groups.google.com/g/last-way-out-testers" target="_blank" rel="noopener" data-goatcounter-click="lwo-group">Open the group</a></li>
+<li><input class="tick" type="checkbox" data-n="2" aria-label="Done: accept the test"><div><h3>Accept the test</h3><p>Tap “Become a tester” on the Google Play page. If it says the app is not available, check which account you are using.</p></div><a class="btn" id="optin" href="https://play.google.com/apps/testing/com.southlanterngames.lastwayout" target="_blank" rel="noopener" data-goatcounter-click="lwo-optin">Open the test page</a></li>
+<li><input class="tick" type="checkbox" data-n="3" aria-label="Done: install and keep the game"><div><h3>Install it and keep it for 14 days</h3><p>The link to Google Play is on that same page. Play whenever you like, and please don’t uninstall it before the two weeks are up.</p></div><button class="btn alt" type="button" id="copy">Share with a friend</button></li>
+</ol>
+<p class="prog" aria-live="polite"></p>
+<div class="why"><div class="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><h3>Why 14 days?</h3><p>Google asks new developers to have at least 12 people testing for 14 days in a row before a game can be published. Every person who stays really counts.</p></div></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2 style="margin-bottom:28px">Questions</h2>
+<details open><summary>Is it finished?</summary><p>You can play it from start to end, but it is a beta. Expect rough edges, and tell us about them.</p></details>
+<details><summary>Do I need internet?</summary><p>Only for co-op. Playing alone works offline.</p></details>
+<details><summary>Is there an iPhone version?</summary><p>Not for now. The beta is only for Android.</p></details>
+<details><summary>Can other people see my email?</summary><p>The group’s member list is hidden from other members. We only use the group to let you into the test.</p></details>
+<details><summary>How do I send feedback?</summary><p>Leave private feedback on the game’s Google Play page, or reply to the Reddit post that brought you here. Your phone model helps a lot.</p></details>
+<details><summary>Was AI used to make it?</summary><p>Yes. The code and the art were made with the help of AI tools.</p></details>
+</div></section>
 </main>
 <footer><div class="wrap">Last Way Out: Zombie Escape, by South Lantern Games. <a href="https://srv2310976.hstgr.cloud/privacy">Privacy policy</a>. Visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>: no cookies, nothing personal.</div></footer>
+<div class="dock"><a class="btn" href="#join">Join the beta</a></div>
+<script src="page.js" defer></script>
 </body>
 </html>
