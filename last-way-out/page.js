@@ -195,3 +195,11 @@ $('#copy').onclick = async e => {
 const tapan = new Set();                        // el botón fijo sobra si la portada o los pasos ya muestran el suyo
 const vigia = new IntersectionObserver(es => { for (const e of es) tapan[e.isIntersecting ? 'add' : 'delete'](e.target); $('.dock').classList.toggle('off', tapan.size > 0); });
 vigia.observe(caja); vigia.observe($('.hero .row'));
+
+// ---- momentos que se marcan en Clarity (una vez por visita)
+const marcados = new Set();
+function momento(n) { if (window.clarity && !marcados.has(n)) { marcados.add(n); clarity('event', n); } }
+$$('[data-goatcounter-click]').forEach(b => b.addEventListener('click', () => momento(b.dataset.goatcounterClick)));
+$$('.acts button').forEach(b => b.addEventListener('click', () => momento('lwo-noise-map')));
+$$('[data-k],.walk>button').forEach(b => b.addEventListener('click', () => momento('lwo-controls')));
+ticks.forEach((t, i) => t.addEventListener('change', () => t.checked && momento('lwo-step-' + (i + 1))));
