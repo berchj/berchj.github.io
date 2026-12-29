@@ -1,32 +1,73 @@
-// Página de Last Way Out: pestañas de la partida, mapa de ruido, controles y pasos para sumarse. Sin librerías.
+// Página de Last Way Out: una partida en clips, mapa de ruido, tipos de partida, controles y pasos para sumarse. Sin librerías.
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// ---- video de portada
-const video = $('.hero video'), pausa = $('.vid');
+// momentos que se marcan en Clarity, una vez por visita
+const marcados = new Set();
+function momento(n) { if (window.clarity && !marcados.has(n)) { marcados.add(n); clarity('event', n); } }
+
+// ---- video de portada y tráiler
+const video = $('#demo'), pausa = $('.vid'), cine = $('dialog');
 const rotulo = () => pausa.textContent = video.paused ? 'Play video' : 'Pause video';
-pausa.onclick = () => video.paused ? video.play() : video.pause();
+let parado = quieto;                             // lo frenó la persona: no vuelve solo
+pausa.onclick = () => { parado = !video.paused; parado ? video.pause() : video.play(); };
 video.onplay = video.onpause = rotulo;
 if (quieto) { video.removeAttribute('autoplay'); video.pause(); }
 rotulo();
+$('#trailer').onclick = () => { video.pause(); cine.showModal(); $('video', cine).play().catch(() => {}); momento('lwo-trailer'); };
+$('button', cine).onclick = () => cine.close();
+cine.onclose = () => { $('video', cine).pause(); if (!parado) video.play(); };
+cine.onclick = e => { if (e.target === cine) cine.close(); };
 
-// ---- una partida, en cuatro pantallas
-const tabs = $$('[role=tab]'), fotos = $$('#screen picture');
+// ---- una partida: cada etapa con su clip; al terminar pasa sola a la siguiente hasta que alguien elige
+const tabs = $$('[role=tab]'), tomas = $$('#screen>*');
+let etapa = 0, solo = !quieto, enVista = false, reloj = 0;
+const pasar = () => solo && enVista && ver((etapa + 1) % tabs.length);
 function ver(i, foco) {
-  tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
-  fotos.forEach((f, k) => { f.classList.toggle('on', k === i); f.setAttribute('aria-hidden', k !== i); });
+  etapa = i; clearInterval(reloj);
+  tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; t.style.setProperty('--p', solo ? '0%' : '100%'); });
+  tomas.forEach((f, k) => { f.classList.toggle('on', k === i); f.setAttribute('aria-hidden', k !== i); if (f.pause) { f.pause(); f.loop = !solo; } });
   $('#screen').setAttribute('aria-labelledby', 't' + i);
   $('.cap').textContent = $('small', tabs[i]).textContent;
   if (foco) tabs[i].focus();
+  correr();
 }
+function correr() {
+  const f = tomas[etapa]; clearInterval(reloj);
+  if (!enVista || quieto) { f.pause && f.pause(); return; }
+  if (f.play) { if (f.ended || !f.currentTime) f.currentTime = 0; f.play().catch(() => {}); }
+  let t = 0;
+  if (solo) reloj = setInterval(() => {
+    const u = f.play ? f.currentTime / (f.duration || 1e9) : (t += .1) / 4.5;
+    tabs[etapa].style.setProperty('--p', Math.min(100, u * 100) + '%');
+    if (!f.play && u >= 1) pasar();
+  }, 100);
+}
+tomas.forEach(f => f.play && (f.onended = pasar));
 tabs.forEach((t, i) => {
-  t.onclick = () => ver(i);
+  t.onclick = () => { solo = false; ver(i); momento('lwo-run'); };
   t.onkeydown = e => {
     const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    if (d) { e.preventDefault(); ver((i + d + tabs.length) % tabs.length, true); }
+    if (d) { e.preventDefault(); solo = false; ver((i + d + tabs.length) % tabs.length, true); }
   };
 });
 ver(0);
+new IntersectionObserver(([e]) => { enVista = e.isIntersecting; correr(); }, { threshold: .4 }).observe($('#screen'));
+
+// ---- los clips sueltos corren solo mientras se ven
+const cines = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: s }) => {
+  if (v === video ? parado || cine.open : quieto) return;
+  s ? v.play().catch(() => {}) : v.pause();
+}), { threshold: .3 });
+[video, ...$$('[data-solo]')].forEach(v => cines.observe(v));
+
+// ---- tipos de partida
+const dias = $$('.pick button'), vistas = $$('.days .stage img');
+dias.forEach((b, i) => b.onclick = () => {
+  dias.forEach((x, k) => x.setAttribute('aria-pressed', k === i));
+  vistas.forEach((x, k) => x.classList.toggle('on', k === i));
+  momento('lwo-city');
+});
 
 // ---- controles
 const TECLAS = [
@@ -197,8 +238,6 @@ const vigia = new IntersectionObserver(es => { for (const e of es) tapan[e.isInt
 vigia.observe(caja); vigia.observe($('.hero .row'));
 
 // ---- momentos que se marcan en Clarity (una vez por visita)
-const marcados = new Set();
-function momento(n) { if (window.clarity && !marcados.has(n)) { marcados.add(n); clarity('event', n); } }
 $$('[data-goatcounter-click]').forEach(b => b.addEventListener('click', () => momento(b.dataset.goatcounterClick)));
 $$('.acts button').forEach(b => b.addEventListener('click', () => momento('lwo-noise-map')));
 $$('[data-k],.walk>button').forEach(b => b.addEventListener('click', () => momento('lwo-controls')));
