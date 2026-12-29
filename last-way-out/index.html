@@ -101,6 +101,7 @@ h2{font-size:clamp(34px,4.8vw,54px);max-width:17em}
 /* join */
 .join{margin-top:112px;padding:76px 0 84px;background:var(--panel);border-block:1px solid var(--line)}
 .state{display:flex;gap:14px;align-items:baseline;background:#3a2413;border:1px solid #8a5a24;padding:16px 20px;margin-bottom:26px;max-width:50em}
+.state[hidden]{display:none}
 .state::before{content:"";flex:none;width:11px;height:11px;background:var(--sun2)}
 .todo{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .todo>li{display:grid;grid-template-columns:52px 1fr auto;gap:6px 18px;align-items:center;background:var(--ink);border:1px solid var(--line);padding:22px 24px}
@@ -251,7 +252,7 @@ section{padding-top:64px}h2{font-size:33px}.sub{font-size:17px;margin:10px 0 20p
 <picture><source media="(max-width:620px)" srcset="shelter-m.webp" width="900" height="675"><img src="shelter.webp" width="1600" height="720" loading="lazy" alt="Shelter screen with the four improvements: radio, repair bench, garden and infirmary"></picture></div>
 </div></section>
 
-<section class="join" id="join" data-beta="review"><div class="wrap">
+<section class="join" id="join" data-beta="open"><div class="wrap">
 <h2>Join the beta</h2>
 <p class="sub">Use the same Google account you have on your phone in every step. Your progress is saved on this device.</p>
 <p class="state" hidden>Google is reviewing the first version. You can join the group today and do the other two steps when the test opens.</p>
