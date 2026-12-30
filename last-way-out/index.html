@@ -94,7 +94,7 @@ h2{font-size:clamp(38px,5.2vw,64px);max-width:15em}
 .exits strong{display:block;margin-top:12px;font:20px/1.3 Title,Impact,sans-serif;color:var(--sun2)}
 /* cada partida */
 .days{position:relative}.days .stage{aspect-ratio:1200/560}
-.pick{display:grid;grid-template-columns:repeat(5,1fr);background:#1b1420}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);background:#1b1420}.pick button:last-child{grid-column:span 2}
 .pick button{background:none;border:0;border-top:4px solid transparent;padding:18px 20px 20px;text-align:left;color:var(--dim);font-size:16px;line-height:1.45;display:flex;flex-direction:column;justify-content:flex-start}
 .pick .t{font-size:24px;color:var(--bone);display:block;margin-bottom:4px}.pick button:hover{background:#2d2130}
 .pick [aria-pressed=true]{border-color:var(--sun);background:#2d2130}.pick [aria-pressed=true] .t{color:var(--sun2)}
@@ -141,7 +141,7 @@ dialog{border:0;padding:0;background:#000;width:min(1100px,94vw);color:var(--bon
 dialog button{display:block;width:100%;min-height:48px;background:var(--dusk);border:0;font:20px/1 Title,Impact,sans-serif}
 @media(max-width:980px){.bar nav{display:none}
 .run,.lab,.pals .in,.faq .wrap{grid-template-columns:minmax(0,1fr)}h1{font-size:clamp(84px,14vw,140px)}
-.stage{order:-1}.exits{gap:18px}.exits h3{font-size:27px}.pick{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto}.pals img{min-height:0;aspect-ratio:16/9}.pals .tx{max-width:none;padding:48px 28px 0}.keys{grid-template-columns:1fr 1fr}.todo{grid-template-columns:minmax(0,1fr)}.todo .btn{align-self:flex-start}.map{min-height:400px}.out{min-height:140px}.faq .wrap{gap:24px}}
+.stage{order:-1}.exits{gap:18px}.exits h3{font-size:27px}.pick{grid-template-columns:repeat(7,minmax(150px,1fr));overflow-x:auto}.pick button:last-child{grid-column:auto}.pals img{min-height:0;aspect-ratio:16/9}.pals .tx{max-width:none;padding:48px 28px 0}.keys{grid-template-columns:1fr 1fr}.todo{grid-template-columns:minmax(0,1fr)}.todo .btn{align-self:flex-start}.map{min-height:400px}.out{min-height:140px}.faq .wrap{gap:24px}}
 @media(max-width:620px){
 body{font-size:17px;padding-bottom:77px}.wrap{padding:0 18px}html{scroll-padding-top:58px}
 section{padding-top:76px}h2{font-size:37px}.sub{font-size:18px;margin:12px 0 24px}
@@ -242,8 +242,8 @@ section{padding-top:76px}h2{font-size:37px}.sub{font-size:18px;margin:12px 0 24p
 <section id="city"><div class="wrap">
 <h2>You never go back to the same city</h2>
 <p class="sub">The streets, the buildings and the loot change every time. Some days, everything else does too.</p>
-<div class="days"><div class="stage"><img class=on src="horde.webp" loading="lazy" alt="A crowd of zombies closes in on a survivor in front of a market"><img src="fog.webp" loading="lazy" alt="A survivor alone on a foggy avenue"><img src="night.webp" loading="lazy" alt="A dark avenue lit by a flashlight"><img src="runners.webp" loading="lazy" alt="Zombies sprint toward a survivor"><img src="supply-drop.webp" loading="lazy" alt="A military crate lands between houses"></div>
-<div class="pick" role="group" aria-label="Kinds of run"><button aria-pressed="true"><span class="t">The horde</span>150 of them instead of 120, and more loot left behind.</button><button aria-pressed="false"><span class="t">Dense fog</span>They can’t see far. Neither can you.</button><button aria-pressed="false"><span class="t">Night</span>Your flashlight, a few street lamps and a lot of dark.</button><button aria-pressed="false"><span class="t">Runners</span>Only 90 zombies, but one in three runs.</button><button aria-pressed="false"><span class="t">Supply drop</span>A military crate falls, and the whole town hears it.</button></div></div>
+<div class="days"><div class="stage"><img class=on src="horde.webp" loading="lazy" alt="A crowd of zombies closes in on a survivor in front of a market"><img src="fog.webp" loading="lazy" alt="A survivor alone on a foggy avenue"><img src="night.webp" loading="lazy" alt="A dark avenue lit by a flashlight"><img src="runners.webp" loading="lazy" alt="Zombies sprint toward a survivor"><img src="supply-drop.webp" loading="lazy" alt="A military crate lands between houses"><img src="horde-coming.webp" loading="lazy" alt="Dozens of zombies run down the street after a survivor"><img src="police-station.webp" loading="lazy" alt="A survivor inside a police station with a cell and lockers"></div>
+<div class="pick" role="group" aria-label="Kinds of run"><button aria-pressed="true"><span class="t">The horde</span>150 of them instead of 120, and more loot left behind.</button><button aria-pressed="false"><span class="t">Dense fog</span>They can’t see far. Neither can you.</button><button aria-pressed="false"><span class="t">Night</span>Your flashlight, a few street lamps and a lot of dark.</button><button aria-pressed="false"><span class="t">Runners</span>Only 90 zombies, but one in three runs.</button><button aria-pressed="false"><span class="t">Supply drop</span>A military crate falls, and the whole town hears it.</button><button aria-pressed="false"><span class="t">A horde on its way</span>The radio gives you three minutes. Be gone before they arrive.</button><button aria-pressed="false"><span class="t">Special places</span>Police stations, hospitals and fire stations, with gear you won’t find in a house.</button></div></div>
 </div></section>
 
 <section class="home" id="shelter"><div class="wrap">
@@ -264,7 +264,7 @@ section{padding-top:76px}h2{font-size:37px}.sub{font-size:18px;margin:12px 0 24p
 <section id="controls"><div class="wrap">
 <h2>Made for two thumbs</h2>
 <p class="sub">This is the real screen. Pick a number to see what it does.</p>
-<div id="hudbox"><div id="hud"><img src="play.webp" width="1600" height="720" loading="lazy" alt="Game screen: a survivor on an avenue in front of a market, with the buttons around the edges"></div></div>
+<div id="hudbox"><div id="hud"><img src="play.webp?2" width="1600" height="720" loading="lazy" alt="Game screen: a survivor on a blocked avenue, with a round map and small buttons around the edges"></div></div>
 <div class="walk"><button type="button" aria-label="Previous control">‹</button><div class="keysbox"><ul class="keys" id="keys"></ul></div><button type="button" aria-label="Next control">›</button></div>
 </div></section>
 
@@ -296,6 +296,6 @@ section{padding-top:76px}h2{font-size:37px}.sub{font-size:18px;margin:12px 0 24p
 <footer><div class="wrap">Last Way Out: Zombie Escape, by South Lantern Games. <a href="https://srv2310976.hstgr.cloud/privacy">Privacy policy</a>. Visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>, and <a href="https://clarity.microsoft.com/terms">Microsoft Clarity</a> records clicks and scrolling on this page so we can improve it. No cookies.</div></footer>
 <div class="dock"><a class="btn" href="#join">Join the beta</a></div>
 <dialog aria-label="Trailer"><video controls playsinline preload="none" src="trailer.mp4?2"></video><button type="button">Close</button></dialog>
-<script src="page.js?5" defer></script>
+<script src="page.js?6" defer></script>
 </body>
 </html>

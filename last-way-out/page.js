@@ -72,14 +72,13 @@ dias.forEach((b, i) => b.onclick = () => {
 // ---- controles
 const TECLAS = [
   ['Move', 'Drag your left thumb anywhere on this side. Push further to run.', 18, 72],
-  ['Health and energy', 'Red is your life. Yellow runs down when you sprint, hit or dodge.', 17, 7],
-  ['Compass', 'Points to the nearest ways out and how far they are.', 52, 12],
-  ['Backpack', 'Open it to use, drop or equip things. The world does not pause.', 93, 16],
-  ['Crouch', 'Your steps make no noise and zombies spot you much later.', 90, 44],
-  ['Push', 'Buys you a second when they get too close.', 90, 58],
-  ['Dodge', 'Slip away from a bite. It lights up when one is coming.', 81, 80],
-  ['Attack', 'Tap to hit, up to three in a row. With a gun, hold to aim and release to fire.', 90.4, 76],
-  ['Weight', 'More kilos, more loot. Over 8 kg you can’t leave through the sewer.', 9, 22],
+  ['Health and energy', 'Red is your life. A second bar shows up when you get tired.', 9, 5],
+  ['Map', 'Shows the streets and the ways out. Tap it to see the whole area and where you have been.', 91.5, 8],
+  ['Backpack', 'Open it to use, drop or equip things. The world does not pause.', 84, 6],
+  ['Crouch', 'Your steps make no noise and zombies spot you much later.', 91.3, 61],
+  ['Push', 'Buys you a second when they get too close.', 91.3, 72.5],
+  ['Dodge', 'Slip away from a bite. It lights up when one is coming.', 82.8, 89],
+  ['Attack', 'Tap to hit, up to three in a row. With a gun, hold to aim and release to fire.', 91.3, 89],
 ];
 const hud = $('#hud'), lista = $('#keys');
 let tecla = 0;
