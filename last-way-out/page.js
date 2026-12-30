@@ -157,10 +157,10 @@ function pintar() {
   if (onda) {
     const x = (onda.x - cx) * esc, y = (onda.y - cy) * esc;
     c.beginPath(); c.arc(x, y, Math.max(.1, onda.r * onda.u) * esc, 0, 7);
-    c.fillStyle = '#f4962e2e'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#fcc458'; c.stroke();
+    c.fillStyle = '#c8301f33'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#e9c46a'; c.stroke();
     if (onda.u > .9) {                                                             // cuántos metros son
       const t = onda.r + ' m', yt = Math.max(24, y - onda.r * esc); c.font = '22px Title, Impact, sans-serif'; c.textAlign = 'center';
-      const w = c.measureText(t).width + 16; c.fillStyle = '#100c14'; c.fillRect(x - w / 2, yt - 16, w, 32); c.fillStyle = '#fcc458'; c.fillText(t, x, yt + 8);
+      const w = c.measureText(t).width + 16; c.fillStyle = '#100c14'; c.fillRect(x - w / 2, yt - 16, w, 32); c.fillStyle = '#e9c46a'; c.fillText(t, x, yt + 8);
     }
     if (activo === 'can') R(onda.x - .5, onda.y - .5, 1, 1, '#b8f0b0');
   }

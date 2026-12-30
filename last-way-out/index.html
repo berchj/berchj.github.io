@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Last Way Out: Zombie Escape. Free Android beta</title>
-<meta name="theme-color" content="#26141f">
+<meta name="theme-color" content="#ebe2ca">
 <meta name="description" content="A zombie extraction game for Android. Search a dead city for food and weapons, stay quiet and choose when to leave. Solo offline or co-op for up to 4. Free, no ads.">
 <link rel="canonical" href="https://berchj.github.io/last-way-out/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Last Way Out: Zombie Escape">
 <meta property="og:description" content="Search a dead city, stay quiet and choose when to leave. Free Android beta, solo or co-op.">
 <meta property="og:url" content="https://berchj.github.io/last-way-out/">
-<meta property="og:image" content="https://berchj.github.io/last-way-out/social.png?2">
+<meta property="og:image" content="https://berchj.github.io/last-way-out/social.png?3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
@@ -27,7 +27,7 @@ if (location.hostname === 'berchj.github.io') {
 <script data-goatcounter="https://berchj.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
 <style>
 @font-face{font-family:Title;src:url(title.ttf) format("truetype");font-display:swap}
-:root{--ink:#100c14;--dusk:#26141f;--plum:#3a1a26;--line:#5a3340;--bone:#f0e6d0;--dim:#cbb9a6;--sun:#f4962e;--sun2:#fcc458;--red:#b02c24;color-scheme:dark}
+:root{--ink:#100c14;--dusk:#17111a;--plum:#2a1318;--line:#4d2a2e;--bone:#ebe2ca;--dim:#c3b7a0;--sun:#c8301f;--sun2:#e9c46a;--red:#a01d17;--paper:#ebe2ca;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--ink);color:var(--bone);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
@@ -47,16 +47,16 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:23px/1 Title,Impact,sans-serif;margin-right:auto;white-space:nowrap}
 .bar nav{display:flex;gap:26px}.bar nav a{color:var(--dim);text-decoration:none;font-size:16px;padding:10px 0}.bar nav a:hover{color:var(--bone)}
 .bar .btn{min-height:44px;font-size:18px;padding:8px 18px}
-/* portada: el atardecer de la tapa del juego */
-.hero{position:relative;overflow:hidden;background:linear-gradient(#26141f 0 9%,#3a1a26 0 24%,#5c2226 0 44%,#862e26 0 68%,#aa3e26 0);padding:56px 0 230px}
-.hero::before,.hero::after{content:"";position:absolute;inset:auto 0 0;background:url(city-far.png) repeat-x 0 100%/1440px 270px;height:270px;image-rendering:pixelated}
-.hero::after{background:url(hands.png) repeat-x 0 100%/1440px 132px,url(city-near.png) repeat-x -300px 100%/1440px 210px;height:210px}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
-h1{white-space:nowrap;font-size:clamp(76px,8.3vw,122px);line-height:.88;letter-spacing:-.01em;text-transform:uppercase;-webkit-text-stroke:16px var(--ink);paint-order:stroke fill;padding-left:6px}
-.lead{font-size:22px;line-height:1.45;margin:26px 0 28px;max-width:23em}
-.row{display:flex;flex-wrap:wrap;gap:12px}.fine{margin-top:18px;font-size:16px;color:#f3dcc4}
-.hero .wrap>div:first-child{position:relative;z-index:1}.sun{position:relative}.sun::before{content:"";position:absolute;width:74%;aspect-ratio:1;left:13%;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,var(--sun2) 0 50%,var(--sun) 50.4%)}
-.phone{position:relative;background:#08060a;padding:12px 26px;border-radius:30px;box-shadow:0 0 0 2px #57424e,14px 18px 0 #100c1466}
+/* portada: la tapa del juego */
+.hero{position:relative;overflow:hidden;background:var(--paper) url(paper.webp);color:var(--ink);padding:84px 0 250px;min-height:min(760px,calc(100vh - 64px))}
+.hero::after{content:"";position:absolute;inset:auto 0 -1px;height:190px;background:url(city.svg) repeat-x 0 100%/1440px 190px}
+.hero .wrap{position:relative;z-index:2}
+.face{position:absolute;right:0;bottom:0;height:100%;max-width:54%;width:auto;z-index:1;object-fit:cover;object-position:0 40%}
+h1{white-space:nowrap;font-size:clamp(84px,11.6vw,176px);line-height:.84;letter-spacing:-.005em;text-transform:uppercase;color:var(--red);filter:url(#worn);margin-left:-4px}
+.lead{font-size:22px;line-height:1.45;margin:30px 0 28px;max-width:23em;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:12px}.fine{margin-top:18px;font-size:16px;color:#4a3a34}.hero :focus-visible{outline-color:var(--ink)}
+.demo{background:var(--ink);padding:26px 0 0}.sun{max-width:980px;margin:0 auto}
+.phone{position:relative;background:#08060a;padding:12px 26px;border-radius:30px;box-shadow:0 0 0 2px #57424e}
 .phone video,.phone img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
 .vid{position:absolute;right:36px;top:22px;background:#100c14d9;border:0;font-size:14px;padding:7px 13px;min-height:36px}
 /* secciones */
@@ -117,13 +117,12 @@ h2{font-size:clamp(38px,5.2vw,64px);max-width:15em}
 .keys .t{font-size:21px;color:var(--bone)}.keys i{font:21px/1.1 Title,Impact,sans-serif;color:var(--sun2)}.keys span:last-child{grid-column:2}
 .keys button:hover,.keys button[aria-pressed=true]{background:#2d2130}.walk>button{display:none}
 /* amanecer: sumarse */
-.join{margin-top:230px;padding:72px 0 170px;background:linear-gradient(#f4962e 0 34%,#f8ab42 0 68%,#fcc458 0);color:var(--ink)}
-.join::before,.join::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:url(city-dawn.png) repeat-x 0 100%/1440px 180px;image-rendering:pixelated;opacity:.55}
-.join::after{inset:auto 0 100%;height:110px;opacity:1;background:url(hands-dawn.png) repeat-x 0 100%/1200px 110px;margin-bottom:-1px}
+.join{margin-top:120px;padding:96px 0 250px;background:var(--paper) url(paper.webp);color:var(--ink)}
+.join::before{content:"";position:absolute;inset:auto 0 -1px;height:190px;background:url(city.svg) repeat-x 0 100%/1440px 190px}
 .join .wrap{position:relative;z-index:1}.join .sub{color:#3a1a10}.join :focus-visible{outline-color:var(--ink)}
 .state{background:var(--ink);color:var(--bone);padding:16px 20px;margin-bottom:22px}.state[hidden]{display:none}
 .todo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.todo>li{display:flex;flex-direction:column;background:#fff1d2;padding:26px 26px 28px}
+.todo>li{display:flex;flex-direction:column;background:#f7f1e0;box-shadow:0 0 0 2px var(--ink);padding:26px 26px 28px}
 .todo>li>div{margin:18px 0 22px}.todo h3{font-size:28px}.todo p{margin-top:8px;font-size:17px;line-height:1.5;color:#43281c}.todo .btn{margin-top:auto}
 .tick{appearance:none;width:54px;height:54px;margin:0;border:3px solid var(--ink);background:none;cursor:pointer;display:grid;place-items:center;font:32px/1 Title,Impact,sans-serif;color:var(--ink)}
 .tick::before{content:attr(data-n)}.tick:checked{background:var(--ink);color:var(--sun2)}.tick:checked::before{content:"✓";font-family:system-ui;font-weight:800}
@@ -141,15 +140,15 @@ footer{margin-top:96px;background:var(--dusk);padding:30px 0 46px;color:var(--di
 dialog{border:0;padding:0;background:#000;width:min(1100px,94vw);color:var(--bone)}dialog::backdrop{background:#100c14e6}dialog video{width:100%;aspect-ratio:16/9}
 dialog button{display:block;width:100%;min-height:48px;background:var(--dusk);border:0;font:20px/1 Title,Impact,sans-serif}
 @media(max-width:980px){.bar nav{display:none}
-.hero{padding-top:44px}.hero .wrap,.run,.lab,.pals .in,.faq .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:40px}h1{font-size:clamp(76px,15vw,140px)}
+.run,.lab,.pals .in,.faq .wrap{grid-template-columns:minmax(0,1fr)}h1{font-size:clamp(84px,14vw,140px)}
 .stage{order:-1}.exits{gap:18px}.exits h3{font-size:27px}.pick{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto}.pals img{min-height:0;aspect-ratio:16/9}.pals .tx{max-width:none;padding:48px 28px 0}.keys{grid-template-columns:1fr 1fr}.todo{grid-template-columns:minmax(0,1fr)}.todo .btn{align-self:flex-start}.map{min-height:400px}.out{min-height:140px}.faq .wrap{gap:24px}}
 @media(max-width:620px){
 body{font-size:17px;padding-bottom:77px}.wrap{padding:0 18px}html{scroll-padding-top:58px}
 section{padding-top:76px}h2{font-size:37px}.sub{font-size:18px;margin:12px 0 24px}
 .bar .wrap{height:56px}.bar .btn{display:none}
-.hero{padding:26px 0 130px}.hero .wrap{gap:24px}h1{font-size:19.4vw;-webkit-text-stroke-width:11px}.lead{font-size:19px;margin:18px 0 20px}
+.hero{padding:30px 0 0;min-height:0}h1{font-size:21.5vw}.lead{font-size:19px;margin:18px 0 20px}
 .hero .row{display:grid;grid-template-columns:1fr 1fr}.hero .btn{font-size:19px;padding:10px 8px}.fine{font-size:15px;margin-top:14px}
-.hero::before{background-size:960px 180px;height:180px}.hero::after{background-size:960px 88px,960px 140px;height:140px}
+.hero::after{height:104px;background-size:790px 104px}.face{position:relative;display:block;width:86%;max-width:none;height:380px;margin:10px 0 0 auto;object-position:0 18%}.demo{padding-top:14px}.join::before{height:104px;background-size:790px 104px}
 .phone{margin:0 -8px;padding:8px 14px;border-radius:20px;box-shadow:0 0 0 2px #57424e}.vid{right:20px;top:14px;font-size:13px;min-height:32px;padding:5px 10px}
 .run{display:block}.run .stage{margin:0 -18px 12px;aspect-ratio:4/3}.run [role=tablist]{grid-template-columns:1fr 1fr;gap:0 14px}.run [role=tab]{padding:12px 0;min-height:48px}.run .t{font-size:21px}.run [role=tab] small,.run [aria-selected=true] small{display:none}
 .cap{display:block;min-height:5.2em;margin-bottom:8px}
@@ -164,7 +163,7 @@ section{padding-top:76px}h2{font-size:37px}.sub{font-size:18px;margin:12px 0 24p
 .spot{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:13px;border-width:1px;opacity:.55}.spot[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--red)}
 .walk{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;margin-top:12px}.walk>button{display:block;background:#2d2130;border:0;font:30px/1 Title,sans-serif;padding:0}
 .keys{display:block;margin:0;height:100%}.keysbox{min-height:128px}.keys li{height:100%}.keys li:not(:has([aria-pressed=true])){display:none}.keys button{padding:12px}
-.join{margin-top:170px;padding:52px 0 130px}.join::after{height:88px;background-size:960px 88px}.todo{gap:12px}.todo>li{padding:18px;display:grid;grid-template-columns:54px 1fr;gap:12px 14px;align-items:center}.todo>li>div{display:contents}.todo h3{font-size:24px}.todo p,.todo .btn{grid-column:1/-1;margin:0}.todo .btn{align-self:auto}
+.join{margin-top:84px;padding:60px 0 150px}.todo{gap:12px}.todo>li{padding:18px;display:grid;grid-template-columns:54px 1fr;gap:12px 14px;align-items:center}.todo>li>div{display:contents}.todo h3{font-size:24px}.todo p,.todo .btn{grid-column:1/-1;margin:0}.todo .btn{align-self:auto}
 .why{grid-template-columns:minmax(0,1fr);margin-top:36px}.qr{display:none}
 .faq{padding-top:72px}summary{font-size:21px;padding:16px 40px 16px 0}summary::after{top:10px}footer{margin-top:64px}
 .dock{display:block;position:fixed;inset:auto 0 0;z-index:30;background:var(--dusk);padding:10px 18px calc(10px + env(safe-area-inset-bottom))}.dock .btn{width:100%}.dock.off{display:none}}
@@ -172,6 +171,7 @@ section{padding-top:76px}h2{font-size:37px}.sub{font-size:18px;margin:12px 0 24p
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="9" result="a"/><feDisplacementMap in="SourceGraphic" in2="a" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".05 .06" numOctaves="6" seed="21"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -22 0 0 0 14.6" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
 <a class="skip" href="#main">Skip to content</a>
 <div class="bar"><div class="wrap">
 <a class="brand" href="#top"><img class="px" src="icon.png" width="38" height="38" alt="">Last Way Out</a>
@@ -185,8 +185,8 @@ section{padding-top:76px}h2{font-size:37px}.sub{font-size:18px;margin:12px 0 24p
 <div class="row"><a class="btn" href="#join">Join the free beta</a><button class="btn alt" type="button" id="trailer">Watch the trailer</button></div>
 <p class="fine">For Android 7 or newer. No ads, no purchases, ages 16+.</p>
 </div>
-<div class="sun"><div class="phone"><video id="demo" autoplay muted loop playsinline poster="montage.jpg" src="montage.mp4" aria-label="Gameplay: shooting on an avenue, searching a market, sneaking up on a zombie, fighting at night and leaving through a sewer"></video><button class="vid" type="button">Pause video</button></div></div>
-</div></header>
+</div><img class="face" src="face.webp" width="700" height="900" alt="" fetchpriority="high"></header>
+<div class="demo"><div class="wrap"><div class="sun"><div class="phone"><video id="demo" autoplay muted loop playsinline poster="montage.jpg" src="montage.mp4" aria-label="Gameplay: shooting on an avenue, searching a market, sneaking up on a zombie, fighting at night and leaving through a sewer"></video><button class="vid" type="button">Pause video</button></div></div></div></div>
 <main id="main">
 <section id="run"><div class="wrap">
 <h2>Every run is a bet you make with your backpack</h2>
@@ -253,7 +253,7 @@ section{padding-top:76px}h2{font-size:37px}.sub{font-size:18px;margin:12px 0 24p
 </div></section>
 
 <section class="pals" id="coop"><div class="in">
-<img src="coop.webp" width="960" height="648" loading="lazy" alt="At night, one survivor is lifted on a rope while another waits below">
+<img src="coop.webp" width="960" height="648" loading="lazy" alt="At night, survivors defend each other under the helicopter light while one waits for the rope">
 <div class="tx"><h2>The rope lifts one at a time</h2>
 <p class="sub" style="margin-bottom:0">Play with up to three friends and work out who goes last.</p>
 <ul><li><b>Join with a code</b>One of you creates a room. The others type five numbers.</li>
@@ -296,6 +296,6 @@ section{padding-top:76px}h2{font-size:37px}.sub{font-size:18px;margin:12px 0 24p
 <footer><div class="wrap">Last Way Out: Zombie Escape, by South Lantern Games. <a href="https://srv2310976.hstgr.cloud/privacy">Privacy policy</a>. Visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>, and <a href="https://clarity.microsoft.com/terms">Microsoft Clarity</a> records clicks and scrolling on this page so we can improve it. No cookies.</div></footer>
 <div class="dock"><a class="btn" href="#join">Join the beta</a></div>
 <dialog aria-label="Trailer"><video controls playsinline preload="none" src="trailer.mp4?2"></video><button type="button">Close</button></dialog>
-<script src="page.js?4" defer></script>
+<script src="page.js?5" defer></script>
 </body>
 </html>
